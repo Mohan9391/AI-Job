@@ -1,0 +1,15 @@
+{
+  "name": "Your Name",
+  "email": "you@example.com",
+  "phone": "+91-0000000000",
+  "location": "Hyderabad, India",
+  "level": "fresher / entry-level (0-2 years)",
+  "education": "B.Tech / M.Tech - AI & ML",
+  "skills": ["Python", "Machine Learning", "Deep Learning", "NLP", "Generative AI", "LangGraph", "SQL", "Flask", "Pandas", "PyTorch"],
+  "target_roles": ["AI Engineer", "ML Engineer", "Data Scientist", "Data Analyst", "GenAI Developer", "AI Intern"],
+  "preferences": {"remote_ok": true, "job_types": ["full-time", "internship"], "locations": ["Hyderabad", "Bangalore", "Remote"]},
+  "portfolio_url": "https://github.com/your-username",
+  "linkedin_url": "https://linkedin.com/in/your-username",
+  "github_url": "https://github.com/your-username",
+  "summary": "Fresh graduate with hands-on projects in ML, NLP and agentic AI looking for an entry-level AI/ML role."
+}

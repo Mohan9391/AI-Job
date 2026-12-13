@@ -1,0 +1,26 @@
+name: Daily Job Agent Run
+on:
+  schedule:
+    - cron: "30 3 * * *"        # 09:00 IST
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt && playwright install --with-deps chromium
+      - name: Restore SQLite state
+        uses: actions/cache@v4
+        with:
+          path: data/job_agent.db
+          key: jobagent-db-${{ github.run_id }}
+          restore-keys: jobagent-db-
+      - name: Run pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
+        run: python main.py --run-now --dry-run   # remove --dry-run to enable live sends

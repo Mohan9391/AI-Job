@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Agent Dashboard</title>
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--text:#1f2430;--muted:#6b7280;--accent:#4f46e5;--border:#e5e7eb}
+[data-theme=dark]{--bg:#0f1220;--card:#1a1e33;--text:#e5e7f0;--muted:#9aa0b5;--border:#2c3150}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+nav{display:flex;gap:6px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--border);flex-wrap:wrap}
+nav b{margin-right:14px}nav a{padding:6px 12px;border-radius:8px;color:var(--muted);text-decoration:none}
+nav a.active,nav a:hover{background:var(--accent);color:#fff}nav button{margin-left:auto;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:6px 10px}
+main{padding:20px;max-width:1200px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.card h4{margin:0 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.card .n{font-size:26px;font-weight:700}.card small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.badge{padding:2px 8px;border-radius:10px;font-size:12px;background:var(--border)}
+.applied,.sent{background:#16a34a;color:#fff}.email_sent{background:#0ea5e9;color:#fff}.failed{background:#dc2626;color:#fff}.manual_required{background:#f59e0b;color:#111}
+pre{background:#0b0e1a;color:#c9d1e8;padding:14px;border-radius:12px;overflow:auto;max-height:70vh;font-size:12px}
+iframe{width:100%;height:560px;border:1px solid var(--border);border-radius:12px;background:#fff}
+select{padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+</style></head>
+<body>
+<nav><b>Job Agent</b>
+<a href="/" class="{{ 'active' if page=='overview' }}">Overview</a>
+<a href="/jobs" class="{{ 'active' if page=='jobs' }}">Jobs</a>
+<a href="/emails" class="{{ 'active' if page=='emails' }}">Emails</a>
+<a href="/logs" class="{{ 'active' if page=='logs' }}">Logs</a>
+<button onclick="toggleTheme()">Dark mode</button></nav>
+<main>{% block content %}{% endblock %}</main>
+<script>
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}}
+try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(u){return (await fetch(u)).json()}
+</script>
+{% block scripts %}{% endblock %}
+</body></html>

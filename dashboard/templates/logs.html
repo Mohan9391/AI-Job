@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}<pre id="log">Loading...</pre>{% endblock %}
+{% block scripts %}
+<script>
+async function load(){const d=await api('/api/logs');const el=document.getElementById('log');el.textContent=d.lines.join('\n')||'No logs yet';el.scrollTop=el.scrollHeight}
+load();setInterval(load,5000);
+</script>
+{% endblock %}

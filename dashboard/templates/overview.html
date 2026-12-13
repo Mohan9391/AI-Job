@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid" id="cards"></div>
+<div class="card" style="margin-bottom:18px"><h4>7-day history</h4><canvas id="trend" height="90"></canvas></div>
+<h3>Latest daily report</h3>
+<iframe src="/report/latest"></iframe>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+let chart;
+async function load(){
+  const m=await api('/api/metrics'), t=m.today, a=m.all_time;
+  const c=[['Scraped',t.total_scraped,a.scraped],['New jobs',t.total_new,a.new],['Applied',t.total_applied,a.applied],
+           ['Emailed',t.total_emailed,a.emailed],['Failed',t.total_failed,a.failed]];
+  document.getElementById('cards').innerHTML=c.map(x=>`<div class="card"><h4>${x[0]}</h4><div class="n">${x[1]}</div><small>all-time ${x[2]}</small></div>`).join('')+
+   `<div class="card"><h4>Success rate</h4><div class="n">${m.success_rate}%</div><small>applied+emailed vs failed</small></div>
+    <div class="card"><h4>HR drip</h4><div class="n">${m.drip_sent}</div><small>${m.drip_pending} pending</small></div>`;
+  const tr=await api('/api/trend');
+  const data={labels:tr.map(r=>r.date),datasets:[
+    {label:'Applied',data:tr.map(r=>r.total_applied),backgroundColor:'#4f46e5'},
+    {label:'Emailed',data:tr.map(r=>r.total_emailed),backgroundColor:'#0ea5e9'},
+    {label:'Failed',data:tr.map(r=>r.total_failed),backgroundColor:'#dc2626'}]};
+  if(chart){chart.data=data;chart.update()}else{chart=new Chart(document.getElementById('trend'),{type:'bar',data})}
+}
+load();setInterval(load,15000);
+</script>
+{% endblock %}

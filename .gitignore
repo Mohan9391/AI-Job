@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/resume.pdf
+logs/*.log*
+reports/*.html
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Status: <select id="status" onchange="load()"><option value="">all</option><option>new</option><option>applied</option>
+<option>email_sent</option><option>failed</option><option>manual_required</option></select></p>
+<table><thead><tr><th>Title</th><th>Company</th><th>Portal</th><th>Score</th><th>Status</th><th>Applied date</th></tr></thead>
+<tbody id="rows"></tbody></table>
+{% endblock %}
+{% block scripts %}
+<script>
+async function load(){
+  const rows=await api('/api/jobs?status='+document.getElementById('status').value);
+  document.getElementById('rows').innerHTML=rows.map(j=>`<tr><td><a href="${esc(j.job_url)}" target="_blank" rel="noopener">${esc(j.job_title)}</a></td>
+   <td>${esc(j.company)}</td><td>${esc(j.portal)}</td><td>${Number(j.relevance_score).toFixed(1)}</td>
+   <td><span class="badge ${esc(j.status)}">${esc(j.status)}</span></td><td>${esc(j.applied_date||'-')}</td></tr>`).join('')||'<tr><td colspan=6>No jobs yet</td></tr>';
+}
+load();setInterval(load,15000);
+</script>
+{% endblock %}

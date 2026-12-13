@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<table><thead><tr><th>Sent</th><th>Type</th><th>To</th><th>Company</th><th>Subject</th><th>Status</th></tr></thead>
+<tbody id="rows"></tbody></table>
+{% endblock %}
+{% block scripts %}
+<script>
+async function load(){
+  const rows=await api('/api/emails');
+  document.getElementById('rows').innerHTML=rows.map(e=>`<tr title="${esc(e.body)}"><td>${esc(e.sent_at)}</td><td>${esc(e.kind)}</td><td>${esc(e.to_email)}</td>
+   <td>${esc(e.company||'')}</td><td>${esc(e.subject)}</td><td><span class="badge ${esc(e.status)}">${esc(e.status)}</span></td></tr>`).join('')||'<tr><td colspan=6>No emails yet</td></tr>';
+}
+load();setInterval(load,15000);
+</script>
+{% endblock %}
